@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local tooling / temp
+.cloud-attachments/
+.freebuff/
+dev-server.log
+
+# Deploy bundle (duplicate of portfolio/)
+deploy/assets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
