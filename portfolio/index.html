@@ -43,7 +43,8 @@
     "addressCountry": "ZW"
   },
   "sameAs": [
-    "https://www.linkedin.com/in/prince-mwanda-4694b8400/"
+    "https://www.linkedin.com/in/prince-mwanda-4694b8400/",
+    "https://github.com/prince2-cyber"
   ],
   "knowsAbout": ["Product Design", "UI/UX Design", "Graphic Design", "Figma", "UX Research", "Web Design"]
 }
@@ -957,12 +958,13 @@ body.nav-open{overflow:hidden}
 <body>
 <!-- =====================================================================
      EDIT ME  -  social profiles (single source of truth)
-     Replace the LinkedIn placeholder below with your own profile URL.
-     Every LinkedIn link on the page reads from this one value.
+     Replace these with your own profile URLs.
+     Every matching [data-linkedin] / [data-github] link reads from here.
      ===================================================================== -->
 <script>
   window.SITE_SOCIAL = {
-    linkedin: 'https://www.linkedin.com/in/prince-mwanda-4694b8400/'
+    linkedin: 'https://www.linkedin.com/in/prince-mwanda-4694b8400/',
+    github: 'https://github.com/prince2-cyber'
   };
 </script>
 
@@ -1809,6 +1811,7 @@ body.nav-open{overflow:hidden}
         <div class="ftr-top">
           <span class="mono">Designed &amp; built by Prince Mwanda</span>
           <a class="mono" data-linkedin href="https://www.linkedin.com/in/prince-mwanda-4694b8400/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="mono" data-github href="https://github.com/prince2-cyber" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a class="mono" href="#planetHero" style="color:var(--cobalt)">Back to top ↑</a>
         </div>
       </footer>
@@ -2919,12 +2922,14 @@ body.nav-open{overflow:hidden}
   ------------------------------------------------------------------ */
   (function socialLinks() {
     var cfg = window.SITE_SOCIAL || {};
-    var url = (cfg.linkedin || '').trim();
-    if (!url) return;
-    [].slice.call(document.querySelectorAll('[data-linkedin]')).forEach(function (a) {
-      a.setAttribute('href', url);
-      a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'noopener noreferrer');
+    ['linkedin', 'github'].forEach(function (key) {
+      var url = (cfg[key] || '').trim();
+      if (!url) return;
+      [].slice.call(document.querySelectorAll('[data-' + key + ']')).forEach(function (a) {
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
     });
   })();
 })();
